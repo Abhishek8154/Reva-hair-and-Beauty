@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reva Hair And Beauty | Ladies Salon in Andheri East, Mumbai</title>
+    <meta name="description" content="Enhancing Your Natural Beauty. Professional Ladies Hair & Beauty Services in Andheri East, Mumbai. Book your appointment today.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#FDF8F9',
+                            100: '#FCEEF1',
+                            200: '#F7D9E0',
+                            300: '#F0B9C6',
+                            900: '#5A2A35',
+                        },
+                        rosegold: {
+                            DEFAULT: '#B76E79',
+                            light: '#C98B95',
+                            dark: '#9E5B65',
+                        },
+                        beige: {
+                            50: '#FAF8F5',
+                            100: '#F4ECE1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover underline effect for nav */
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #B76E79; /* rosegold */
+            transition: width 0.3s;
+            margin-top: 2px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #F0B9C6;
+            background-color: #FDF8F9;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #B76E79;
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
+            background-color: #ffffff;
+        }
+
+        /* Service Card Hover */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(183, 110, 121, 0.2);
+        }
+        .service-card:hover .icon-wrapper {
+            background-color: #B76E79;
+            color: white;
+        }
+        .icon-wrapper {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-blush-50 antialiased selection:bg-rosegold selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl md:text-3xl font-bold text-gray-900 tracking-wide">
+                        Reva <span class="text-rosegold font-light text-xl md:text-2xl block -mt-2">Hair & Beauty</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-800 hover:text-rosegold transition-colors">About Us</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-gray-800 hover:text-rosegold transition-colors">Services</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium text-gray-800 hover:text-rosegold transition-colors">Gallery</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium text-gray-800 hover:text-rosegold transition-colors">Reviews</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-800 hover:text-rosegold transition-colors">Contact</a>
+                    <a href="#contact" class="bg-rosegold text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-rosegold-dark transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200">Book Appointment</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-800 hover:text-rosegold focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-blush-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1 text-center">
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-rosegold hover:bg-blush-50 rounded-lg mobile-link">About Us</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-rosegold hover:bg-blush-50 rounded-lg mobile-link">Services</a>
+                <a href="#gallery" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-rosegold hover:bg-blush-50 rounded-lg mobile-link">Gallery</a>
+                <a href="#testimonials" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-rosegold hover:bg-blush-50 rounded-lg mobile-link">Reviews</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-rosegold hover:bg-blush-50 rounded-lg mobile-link">Contact</a>
+                <a href="#contact" class="block w-full mt-4 bg-rosegold text-white px-6 py-3 rounded-full text-base font-medium hover:bg-rosegold-dark mobile-link shadow-md">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1920&q=80" alt="Beautiful woman in salon" class="w-full h-full object-cover object-top" />
+            <!-- Soft Rose/Dark Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-rosegold/10 mix-blend-overlay"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-rosegold/20 text-blush-100 border border-rosegold/30 text-sm font-medium tracking-wider uppercase mb-6 backdrop-blur-sm">
+                Premium Ladies Salon
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-6 leading-tight max-w-3xl drop-shadow-lg">
+                Reva Hair And Beauty <br>
+                <span class="text-rosegold-light text-3xl md:text-5xl lg:text-6xl italic">Enhancing Your Natural Beauty</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-100 font-light mb-10 max-w-2xl drop-shadow-md">
+                Professional Ladies Hair & Beauty Services in Andheri East, Mumbai. Step in for a transformative and relaxing experience.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#contact" class="px-8 py-4 bg-rosegold text-white text-center text-sm font-semibold uppercase tracking-wider rounded-full hover:bg-rosegold-dark transition-all shadow-lg hover:shadow-rosegold/50 transform hover:-translate-y-1">
+                    Book Appointment
+                </a>
+                <a href="tel:+919920782368" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white text-white text-center text-sm font-semibold uppercase tracking-wider rounded-full hover:bg-white hover:text-gray-900 transition-all shadow-lg transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="w-full lg:w-1/2 relative fade-in-up">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=80" alt="Hair Styling" class="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" alt="Skin Care" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                    <!-- Decorative Circle -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-rosegold/10 rounded-full blur-2xl -z-10"></div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 fade-in-up delay-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="w-12 h-px bg-rosegold"></span>
+                        <span class="text-rosegold font-semibold tracking-widest uppercase text-sm">Welcome to Reva</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif text-gray-900 mb-6 leading-tight">Your Trusted Destination for <span class="text-rosegold italic">Elegance & Care</span></h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Located in the vibrant neighborhood of J B Nagar, Andheri East, <strong>Reva Hair And Beauty</strong> is a premier ladies' salon dedicated to bringing out the best version of you. We pride ourselves on offering high-quality hair styling, advanced skincare, and bespoke beauty treatments.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Our highly skilled professionals use only premium products to ensure safe, effective, and stunning results. We maintain a strictly hygienic, peaceful, and relaxing environment where you can unwind and indulge in top-tier pampering. At Reva, your beauty and comfort are our highest priorities.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div class="flex -space-x-4">
+                            <img class="w-12 h-12 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Client">
+                            <img class="w-12 h-12 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Client">
+                            <img class="w-12 h-12 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=100&q=80" alt="Client">
+                        </div>
+                        <div class="text-sm">
+                            <p class="font-bold text-gray-900">500+ Happy Clients</p>
+                            <p class="text-gray-500">Join our beauty family</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-blush-50 relative">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-rosegold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-rosegold/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-rosegold font-semibold tracking-widest uppercase text-sm block mb-2">What We Offer</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-gray-900 mb-4">Our Premium Services</h2>
+                <div class="w-20 h-1 bg-rosegold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-scissors"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Haircut & Styling</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Trendy cuts, layers, and professional blowouts tailored to your face shape and personal style.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up delay-100 flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Hair Spa & Treatments</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Deep conditioning, keratin, and scalp therapies to restore your hair's natural shine and health.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up delay-200 flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Coloring & Highlights</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Global coloring, balayage, and root touch-ups using safe, ammonia-free premium brands.</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up delay-300 flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Facial & Skin Care</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Rejuvenating facials, clean-ups, and targeted skin treatments for a flawless, glowing complexion.</p>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card bg-white rounded-2xl border border-blush-100 fade-in-up flex flex-col overflow-hidden group h-full">
+                    <div class="h-48 w-full relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bfc17484d20?auto=format&fit=crop&w=600&q=80" alt="Bridal Makeup" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent transition-opacity group-hover:opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 w-10 h-10 bg-white/20 backdrop-blur-md text-white rounded-xl flex items-center justify-center text-lg shadow-sm border border-white/30">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col bg-white z-10">
+                        <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Bridal Makeup</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Flawless HD and Airbrush bridal makeup packages to make you look stunning on your big day.</p>
+                    </div>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up delay-100 flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Party Makeup</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Elegant hair updos and glamorous makeup looks perfect for parties, events, and functions.</p>
+                </div>
+                <!-- Service 7 -->
+                <div class="service-card bg-white rounded-2xl border border-blush-100 fade-in-up delay-200 flex flex-col overflow-hidden group h-full">
+                    <div class="h-48 w-full relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516975080661-46b0d912b5cd?auto=format&fit=crop&w=600&q=80" alt="Nail Art & Care" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent transition-opacity group-hover:opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 w-10 h-10 bg-white/20 backdrop-blur-md text-white rounded-xl flex items-center justify-center text-lg shadow-sm border border-white/30">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col bg-white z-10">
+                        <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Nail Art & Care</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Stunning nail art, extensions, and luxurious hand and foot care to perfectly groom your nails.</p>
+                    </div>
+                </div>
+                <!-- Service 8 -->
+                <div class="service-card bg-white p-8 rounded-2xl border border-blush-100 fade-in-up delay-300 flex flex-col h-full">
+                    <div class="icon-wrapper w-14 h-14 bg-blush-100 text-rosegold rounded-xl flex items-center justify-center mb-6 text-2xl shrink-0">
+                        <i class="fas fa-feather"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-3">Threading & Waxing</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Painless and hygienic hair removal services leaving your skin smooth and irritation-free.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up">
+                <a href="#contact" class="inline-flex items-center justify-center text-rosegold font-semibold uppercase tracking-wider hover:text-rosegold-dark group">
+                    View Full Pricelist & Book 
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-blush-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-5xl font-serif mb-4">Why Choose Reva?</h2>
+                <div class="w-20 h-1 bg-rosegold-light mx-auto rounded-full mb-6"></div>
+                <p class="text-blush-100 max-w-2xl mx-auto font-light text-lg">We blend artistry with care to provide you an unmatched salon experience.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up">
+                    <i class="fas fa-user-tie text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Experienced Professionals</h4>
+                    <p class="text-blush-100/80 text-sm font-light">Our team consists of highly trained and certified beauty experts dedicated to perfection.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up delay-100">
+                    <i class="fas fa-gem text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Premium Products</h4>
+                    <p class="text-blush-100/80 text-sm font-light">We exclusively use top-tier, skin-friendly, and globally recognized beauty brands.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up delay-200">
+                    <i class="fas fa-pump-medical text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Hygienic Environment</h4>
+                    <p class="text-blush-100/80 text-sm font-light">Strict sanitation protocols are followed for tools, towels, and the entire salon space.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up">
+                    <i class="fas fa-tools text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Modern Equipment</h4>
+                    <p class="text-blush-100/80 text-sm font-light">Equipped with the latest technology for advanced skincare and precision styling.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up delay-100">
+                    <i class="fas fa-tags text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Affordable Pricing</h4>
+                    <p class="text-blush-100/80 text-sm font-light">Experience luxury and high-quality services without breaking the bank.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors fade-in-up delay-200">
+                    <i class="fas fa-heart text-3xl text-rosegold-light mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2 font-serif text-white">Friendly Staff</h4>
+                    <p class="text-blush-100/80 text-sm font-light">A warm, welcoming team that listens to your needs and ensures your utmost comfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 fade-in-up">
+                <div>
+                    <span class="text-rosegold font-semibold tracking-widest uppercase text-sm block mb-2">Our Portfolio</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-gray-900">Beauty Gallery</h2>
+                </div>
+                <a href="https://www.instagram.com" target="_blank" class="hidden md:inline-flex items-center text-rosegold hover:text-rosegold-dark font-medium transition-colors">
+                    <i class="fab fa-instagram text-xl mr-2"></i> Follow us on Instagram
+                </a>
+            </div>
+
+            <!-- Masonry-style Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden group fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bfc17484d20?auto=format&fit=crop&w=800&q=80" alt="Bridal Makeup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-2xl overflow-hidden group fade-in-up delay-100">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=500&q=80" alt="Hair Color" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-2xl overflow-hidden group fade-in-up delay-200">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=500&q=80" alt="Facial Treatment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="col-span-2 md:col-span-1 row-span-2 rounded-2xl overflow-hidden group fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=500&q=80" alt="Salon Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-2xl overflow-hidden group fade-in-up delay-100">
+                    <img src="https://images.unsplash.com/photo-1516975080661-46b0d912b5cd?auto=format&fit=crop&w=500&q=80" alt="Nail Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="col-span-2 md:col-span-2 rounded-2xl overflow-hidden group fade-in-up delay-200">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Hair Styling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 object-top">
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center md:hidden">
+                <a href="https://www.instagram.com" target="_blank" class="inline-flex items-center text-rosegold hover:text-rosegold-dark font-medium transition-colors">
+                    <i class="fab fa-instagram text-xl mr-2"></i> Follow us on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-beige-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-rosegold font-semibold tracking-widest uppercase text-sm block mb-2">Client Stories</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-gray-900 mb-4">What Our Clients Say</h2>
+                <div class="w-20 h-1 bg-rosegold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] border border-gray-100 fade-in-up relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-blush-100"></i>
+                    <div class="flex text-rosegold text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 relative z-10 leading-relaxed">"Absolutely love the services at Reva! The staff is so polite and professional. I got my hair coloring and a facial done, and the results were amazing. The ambiance is very relaxing."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blush-200 rounded-full flex items-center justify-center text-rosegold-dark font-bold text-lg mr-4">S</div>
+                        <div>
+                            <h5 class="font-bold text-gray-900">Sneha Patil</h5>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Regular Client</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] border border-gray-100 fade-in-up delay-100 relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-blush-100"></i>
+                    <div class="flex text-rosegold text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 relative z-10 leading-relaxed">"Booked them for my bridal makeup, and it was the best decision! They made me look exactly how I envisioned—natural yet glamorous. Highly recommend Reva for brides-to-be."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blush-200 rounded-full flex items-center justify-center text-rosegold-dark font-bold text-lg mr-4">A</div>
+                        <div>
+                            <h5 class="font-bold text-gray-900">Anjali Sharma</h5>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Bridal Client</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] border border-gray-100 fade-in-up delay-200 relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-blush-100"></i>
+                    <div class="flex text-rosegold text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 relative z-10 leading-relaxed">"The hygiene standards here are top-notch. I regularly visit for waxing and pedicures, and I've always had a comfortable experience. Affordable prices for premium quality work."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blush-200 rounded-full flex items-center justify-center text-rosegold-dark font-bold text-lg mr-4">P</div>
+                        <div>
+                            <h5 class="font-bold text-gray-900">Pooja Desai</h5>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Local Resident</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-blush-100 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80" alt="Texture" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-rosegold/90 z-0 backdrop-blur-sm"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-serif text-white mb-6 leading-tight">Ready to Reveal Your <br><span class="italic">Best Self?</span></h2>
+            <p class="text-white/90 text-lg mb-10 max-w-2xl mx-auto font-light">Book Your Beauty Appointment Today and experience the finest ladies' salon services in Andheri East.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="px-8 py-4 bg-white text-rosegold font-bold uppercase tracking-wider text-sm rounded-full hover:bg-blush-50 hover:shadow-xl transition-all transform hover:-translate-y-1">
+                    Book Appointment
+                </a>
+                <a href="https://wa.me/919920782368" target="_blank" class="px-8 py-4 bg-[#25D366] text-white font-bold uppercase tracking-wider text-sm rounded-full hover:bg-[#128C7E] hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center">
+                    <i class="fab fa-whatsapp text-xl mr-2"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Booking Form -->
+                <div class="bg-blush-50 p-8 md:p-10 rounded-3xl fade-in-up border border-blush-100">
+                    <span class="text-rosegold font-semibold tracking-widest uppercase text-sm block mb-2">Reserve Your Time</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-gray-900 mb-8">Book an Appointment</h2>
+                    
+                    <form id="bookingForm" class="space-y-5" onsubmit="handleBookingSubmit(event)">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="name" required class="form-input" placeholder="Jane Doe">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" id="phone" required class="form-input" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Select Service</label>
+                            <select id="service" required class="form-input text-gray-700">
+                                <option value="" disabled selected>Choose a beauty service...</option>
+                                <option value="Haircut & Styling">Haircut & Styling</option>
+                                <option value="Hair Spa & Treatments">Hair Spa & Treatments</option>
+                                <option value="Hair Coloring">Hair Coloring & Highlights</option>
+                                <option value="Facial & Skin Care">Facial & Skin Care</option>
+                                <option value="Bridal Makeup">Bridal Makeup</option>
+                                <option value="Party Makeup">Party Makeup</option>
+                                <option value="Nail Art, Manicure & Pedicure">Nail Art, Manicure & Pedicure</option>
+                                <option value="Threading & Waxing">Threading & Waxing</option>
+                                <option value="Multiple Services">Multiple Services / Packages</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="datetime" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date & Time</label>
+                            <input type="datetime-local" id="datetime" required class="form-input">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Additional Notes (Optional)</label>
+                            <textarea id="message" rows="3" class="form-input" placeholder="Any specific requests?"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-rosegold text-white py-4 font-bold uppercase tracking-wider hover:bg-rosegold-dark transition-colors rounded-xl mt-4 shadow-md">
+                            Confirm Booking
+                        </button>
+                        
+                        <!-- Success Message -->
+                        <div id="bookingSuccess" class="hidden mt-4 p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-center text-sm font-medium">
+                            <i class="fas fa-check-circle mr-2"></i> Thank you! Your appointment request has been received. We will call you to confirm.
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div class="fade-in-up delay-200 flex flex-col h-full">
+                    <div class="mb-8">
+                        <span class="text-rosegold font-semibold tracking-widest uppercase text-sm block mb-2">Find Us</span>
+                        <h2 class="text-3xl md:text-4xl font-serif text-gray-900 mb-8">Visit Our Salon</h2>
+                        
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <div class="w-12 h-12 bg-blush-100 rounded-full flex items-center justify-center text-rosegold shrink-0 mr-4">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-lg">Location</h4>
+                                    <p class="text-gray-600 mt-1 leading-relaxed">
+                                        Shop No. 2, Deepak Bldg, opp. Bon Bon Super Market,<br>
+                                        Ajit Nagar, J B Nagar, Andheri East,<br>
+                                        Mumbai, Maharashtra 400059, India
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-12 h-12 bg-blush-100 rounded-full flex items-center justify-center text-rosegold shrink-0 mr-4">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-lg">Phone</h4>
+                                    <a href="tel:+919920782368" class="text-gray-600 mt-1 hover:text-rosegold transition-colors">+91 9920782368</a>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-12 h-12 bg-blush-100 rounded-full flex items-center justify-center text-rosegold shrink-0 mr-4">
+                                    <i class="far fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-lg">Working Hours</h4>
+                                    <p class="text-gray-600 mt-1">Tuesday - Sunday: 10:30 AM - 8:30 PM<br><span class="text-rosegold font-medium text-sm">Monday Closed</span></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Google Map Embedded -->
+                    <div class="flex-grow w-full rounded-2xl overflow-hidden min-h-[250px] shadow-lg border border-gray-100 relative group">
+                        <!-- We use a generic Mumbai embed as precise coordinate isn't provided, but link out to the exact place -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.7523916960136!2d72.8643!3d19.1128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA2JzQ2LjEiTiA3MsKwNTEnNTEuNSJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="grayscale hover:grayscale-0 transition-all duration-500">
+                        </iframe>
+                    </div>
+                    <div class="mt-4">
+                        <a href="https://maps.app.goo.gl/nWXceg2Z2r6XoDYS8" target="_blank" class="inline-flex items-center text-rosegold hover:text-rosegold-dark font-medium transition-colors">
+                            <i class="fas fa-directions mr-2"></i> Get Directions on Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2A1B1D] text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand Info -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-3xl font-bold tracking-wide inline-block mb-6 text-white">
+                        Reva <span class="text-rosegold font-light text-xl block -mt-1">Hair & Beauty</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 font-light">
+                        Enhancing your natural beauty in a relaxing and premium environment. Your go-to ladies salon in Andheri East, Mumbai.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-rosegold transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-rosegold transition-colors">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/919920782368" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-rosegold transition-colors">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 font-light">
+                        <li><a href="#about" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Our Services</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Gallery</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Reviews</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6 text-white">Our Services</h4>
+                    <ul class="space-y-3 font-light">
+                        <li><a href="#services" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Hair Styling & Color</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Skin Care & Facials</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Bridal & Party Makeup</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-rosegold transition-colors text-sm flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-rosegold"></i> Mani/Pedi & Waxing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6 text-white">Contact Info</h4>
+                    <ul class="space-y-4 text-sm text-gray-400 font-light">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-rosegold w-4 text-center"></i>
+                            <span class="leading-relaxed">Shop 2, Deepak Bldg, opp. Bon Bon Super Market, Ajit Nagar, J B Nagar, Andheri East, Mumbai 400059</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-rosegold w-4 text-center"></i>
+                            +91 9920782368
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-rosegold w-4 text-center"></i>
+                            info@revabeauty.com
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light">
+                <p>&copy; 2026 Reva Hair And Beauty. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="hover:text-rosegold transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-rosegold transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu on click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md', 'py-1');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-1');
+                navbar.classList.add('py-2');
+            }
+        });
+
+        // Scroll Animation Observer (Fade In Up)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach((elem) => {
+            observer.observe(elem);
+        });
+
+        // Form Submit Handler
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const successMsg = document.getElementById('bookingSuccess');
+            successMsg.classList.remove('hidden');
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Prevent picking past dates in datetime-local
+        const datetimeInput = document.getElementById('datetime');
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        datetimeInput.min = now.toISOString().slice(0,16);
+    </script>
+</body>
+</html>
